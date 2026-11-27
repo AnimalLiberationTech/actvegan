@@ -4,28 +4,34 @@ import BrandLogo from "./BrandLogo.jsx";
 function Navbar({ onLogout, username, darkMode, setDarkMode, isAdmin }) {
   return (
     <nav className="app-nav">
-      <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4">
-        <div className="app-logo">
-          <BrandLogo />
-          <span>Task Manager</span>
+      <div className="mx-auto flex w-full max-w-[1120px] items-center justify-between gap-2 sm:gap-4">
+        <div className="app-logo shrink-0">
+          <BrandLogo className="size-8 sm:size-9" />
         </div>
-        <div className="flex flex-1 basis-full items-start justify-between gap-2 sm:flex-initial sm:items-center sm:gap-3.5">
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-initial sm:gap-3.5">
           <NavLink
-  to={isAdmin ? "/admin" : "/dashboard"}
-  className="nav-link"
+            to={isAdmin ? "/admin" : "/dashboard"}
+            className="nav-link shrink-0"
           >
-  Dashboard
+            Dashboard
           </NavLink>
-          <div className="nav-user" title={username}>👤 {username}</div>
+          <div className="nav-user min-w-0 truncate" title={username}>👤 {username}</div>
           <button
-  onClick={() => setDarkMode(!darkMode)}
-  className="nav-button"
-  aria-label={`Switch to ${darkMode ? "light" : "dark"} theme`}
-          >{darkMode ? "☀️ Light" : "🌙 Dark"}</button>
+            type="button"
+            onClick={() => setDarkMode(!darkMode)}
+            className="nav-button shrink-0"
+            aria-label={`Switch to ${darkMode ? "light" : "dark"} theme`}
+          >
+            {darkMode ? "☀️" : "🌙"}
+            <span className="hidden sm:inline"> {darkMode ? "Light" : "Dark"}</span>
+          </button>
           <button
-  onClick={onLogout}
-  className="nav-button nav-logout"
-          >Logout</button>
+            type="button"
+            onClick={onLogout}
+            className="nav-button nav-logout shrink-0"
+          >
+            Logout
+          </button>
         </div>
       </div>
     </nav>

@@ -79,9 +79,11 @@ textarea.control { min-height: 92px; resize: vertical; }
 .btn-secondary { color: var(--page-text); background: transparent; border-color: var(--border); }
 .btn-danger { color: #fff; background: var(--danger); }
 .btn-link { padding: 4px; color: var(--primary); background: none; border: 0; font-weight: 700; }
-.field-toggle { min-height: 32px; padding: 6px 12px; color: var(--muted); background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 999px; font-size: .8125rem; font-weight: 600; transition: background .2s, border-color .2s, color .2s; }
-.field-toggle:hover { color: var(--page-text); border-color: var(--primary); }
-.field-toggle[aria-expanded="true"] { color: var(--page-text); background: color-mix(in srgb, var(--primary) 15%, transparent); border-color: var(--primary); }
+.field-toggle { min-height: 32px; padding: 6px 12px; color: var(--muted); background-color: var(--surface-subtle); border: 1px solid var(--border); border-radius: 999px; font-size: .8125rem; font-weight: 600; transition: background-color .2s, border-color .2s, color .2s; }
+@media (hover: hover) {
+  .field-toggle:hover { color: var(--page-text); border-color: var(--primary); }
+}
+.field-toggle[aria-expanded="true"] { color: var(--primary); background-color: color-mix(in srgb, var(--primary) 16%, var(--surface)); border-color: var(--primary); }
 .field-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .notice { margin-bottom: 16px; padding: 12px 14px; border-radius: 10px; font-size: .9rem; }
 .notice-error { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
@@ -127,12 +129,13 @@ textarea.control { min-height: 92px; resize: vertical; }
 .admin-item .subtle { margin-top: 4px; color: var(--muted); font-size: .82rem; }
 
 @media (max-width: 720px) {
-  .nav-user { max-width: 34vw; }
+  .app-nav { min-height: 48px; padding: 8px 12px; }
+  .nav-user { max-width: none; font-size: .8rem; }
+  .nav-button { padding: 5px 8px; font-size: .8rem; }
   .task-item { flex-wrap: wrap; }
 }
 
 @media (max-width: 420px) {
   .auth-card, .dashboard-panel { padding: 20px 16px; }
-  .nav-user { max-width: 28vw; }
   .nav-link { font-size: .8rem; }
 }

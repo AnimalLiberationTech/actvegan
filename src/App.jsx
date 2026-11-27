@@ -232,7 +232,7 @@ function App() {
 
   const taskDashboard = (
     <div className="panel dashboard-panel">
-      <div className="mb-6"><h1>Task Manager</h1><p>Keep your next actions visible and moving.</p></div>
+      <div className="mb-6"><h1>Task Manager</h1><p>Let's do more for the animals! Together.</p></div>
 
       {error && (
         <div className="notice notice-error">{error}</div>

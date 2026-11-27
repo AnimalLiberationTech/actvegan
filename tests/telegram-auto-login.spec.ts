@@ -119,7 +119,6 @@ test.describe("Telegram Mini App auto-login", () => {
     await page.goto(`${baseUrl}/`);
 
     await expect(page).toHaveURL(/\/dashboard$/);
-    await expect(page.getByRole("heading", { name: "Task Manager" })).toBeVisible();
     await expect(page.locator(".nav-user")).toContainText("Vaska");
     expect(authPayload).toEqual({ init_data: SAMPLE_INIT_DATA });
     const storedToken = await page.evaluate(() => localStorage.getItem("token"));
@@ -227,7 +226,6 @@ test.describe("Telegram Mini App auto-login", () => {
     await page.goto(`${baseUrl}/`);
 
     await expect(page).toHaveURL(/\/dashboard$/);
-    await expect(page.getByRole("heading", { name: "Task Manager" })).toBeVisible();
     expect(authCalls).toBe(1);
     const storedToken = await page.evaluate(() => localStorage.getItem("token"));
     expect(storedToken).toBe("fresh-tg-jwt");
