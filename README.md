@@ -13,8 +13,8 @@ React 19 single-page application for **ActVegan (`actFTA`)**, a multi-user, mult
 
 | Component | Repository / Path | Stack | Default Local Endpoint |
 |---|---|---|---|
-| **Frontend SPA** (this repo) | `~/projects/vegan/actfta` | React 19, Vite 8, Tailwind CSS v4, React Router v7, Axios, Motion, Hugeicons | `http://localhost:5173` / `https://act.vegan.md` |
-| **Backend API** (sibling) | `~/projects/vegan/actfta-api` | Python 3.14, `uv`, FastAPI, SQLModel (SQLite / Appwrite `TablesDB`), JWT + bcrypt | `http://127.0.0.1:8000` (`/docs`) / `https://api.act.vegan.md` |
+| **Frontend SPA** (this repo) | `actfta` | React 19, Vite 8, Tailwind CSS v4, React Router v7, Axios, Motion, Hugeicons | `http://localhost:5173` / `https://act.vegan.md` |
+| **Backend API** (sibling) | `../actfta-api` | Python 3.14, `uv`, FastAPI, SQLModel (SQLite / Appwrite `TablesDB`), JWT + bcrypt | `http://127.0.0.1:8000` (`/docs`) / `https://api.act.vegan.md` |
 
 ### Key Backend Integration Points
 - **API Base:** `http://127.0.0.1:8000` in dev, `https://api.act.vegan.md` in production (configurable via `VITE_API_URL`).
@@ -32,16 +32,16 @@ React 19 single-page application for **ActVegan (`actFTA`)**, a multi-user, mult
 - Running instance of backend `actfta-api` (see below)
 
 ### 1. Ensure backend is running
-In sibling directory `~/projects/vegan/actfta-api`:
+In sibling directory `../actfta-api`:
 ```bash
-cd ~/projects/vegan/actfta-api
+cd ../actfta-api
 uv sync --all-groups
 uv run uvicorn src.api.app:app --reload --host 0.0.0.0 --port 8000
 ```
 Swagger UI is accessible at `http://127.0.0.1:8000/docs`.
 
 ### 2. Install dependencies & start frontend
-In this directory (`~/projects/vegan/actfta`):
+In this directory:
 ```bash
 npm install
 npm run dev
@@ -69,7 +69,7 @@ actfta/
 │   ├── services/              # Axios transport (api.js) + taskService.js & userService.js
 │   ├── hooks/                 # React state & optimistic operations (useTasks.js)
 │   ├── pages/                 # Home, Stats, Donate, Login, Register, AdminDashboard
-│   ├── components/            # TaskForm, TaskList, TaskItem, SlideCommit, Noise, PublicNav, BrandLogo
+│   ├── components/            # TaskForm, TaskList, TaskItem, BuildTasksModal, SlideCommit, Noise, PublicNav, BrandLogo
 │   ├── assets/fonts/          # Neucha typography font
 │   ├── App.jsx                # Auth-gated router & userReady initialization
 │   ├── main.jsx               # React DOM root entrypoint
@@ -94,7 +94,7 @@ actfta/
 | `/login` | Public (unauthenticated) | `Login.jsx` — Email & password authentication |
 | `/register` | Public (unauthenticated) | `Register.jsx` — Registration (defaults to `disabled` status pending admin approval) |
 | `/dashboard` | Authenticated (`user`) | Personal and activist task creation (`TaskForm`) and task list |
-| `/admin` | Authenticated (`admin`, `super_admin`) | `AdminDashboard.jsx` — Advanced task controls + user approval and enable/disable management |
+| `/admin` | Authenticated (`admin`, `super_admin`) | `AdminDashboard.jsx` — Advanced task controls, AI task generation (`BuildTasksModal`), and user approval and enable/disable management |
 
 ---
 

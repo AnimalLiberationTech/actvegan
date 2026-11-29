@@ -2,6 +2,18 @@
 
 All notable changes across `actfta-api` (backend) and `actfta` (frontend) are documented here, newest first.
 
+## 2026-11-29
+
+- **AI Task Decomposition (`actfta`, `actfta-api`):**
+  - **Backend (`actfta-api`):**
+    - Adapted `GroqLlm` (`src/adapters/groq_llm.py`) with `use_builtin_prompt(name)` (loading from `src/adapters/prompts/`), `create_json_completion()` for structured JSON responses, and updated `scan_prompt()` to use `chat.completions.create` with `meta-llama/llama-prompt-guard-2-86m` (`"INJECTION"` vs `"BENIGN"`).
+    - Added `src/adapters/prompts/build_tasks.txt` system prompt to decompose free-form text into atomic tasks (<1 hour, minimal context-switching, minimal skills/tools, few dependencies).
+    - Added `get_groq_llm()` DI factory (`src/core/dependencies.py`), `BuildTasksRequest` (`src/api/request_schemas.py`), and `POST /tasks/build` (`src/api/routers/tasks.py`) returning `list[TaskCreateRequest]`.
+  - **Frontend (`actfta`):**
+    - Added `taskAPI.buildTasks(text)` (`src/services/api.js`) and `taskService.buildTasks(text)` / `taskService.commitBuiltTasks(drafts)` (`src/services/taskService.js`).
+    - Added `BuildTasksModal` (`src/components/BuildTasksModal.jsx`) with a two-step `<dialog>` workflow (text input → editable draft preview list → sequential batch creation) and modal/draft styles in `src/index.css`.
+    - Wired the "Generate tasks with AI" trigger and `BuildTasksModal` into `AdminDashboard` (`src/pages/AdminDashboard.jsx`).
+
 ## 2026-11-26
 
 - **Telegram Mini App Auto-Login & Registration (`actfta`, `actfta-api`):**

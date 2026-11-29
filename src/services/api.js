@@ -105,6 +105,20 @@ async setUserEnabled(id, enabled) {
   }
 },
 
+async buildTasks(text) {
+  try {
+    const response = await API.post("/tasks/build", { text });
+    return { success: true, data: response.data };
+  } catch (error) {
+    const detail = error.response?.data?.detail;
+    const message =
+      (typeof detail === "object" && detail?.message) ||
+      (typeof detail === "string" && detail) ||
+      error.message;
+    return { success: false, error: message };
+  }
+},
+
 async telegramAuth(payload) {
   try {
     const response = await API.post(

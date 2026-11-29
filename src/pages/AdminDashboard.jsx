@@ -3,6 +3,7 @@ import { taskService } from "../services/taskService.js";
 import { userService } from "../services/userService.js";
 import { canChangeUserType, isAdmin } from "../models/policies.js";
 import TaskForm from "../components/TaskForm.jsx";
+import BuildTasksModal from "../components/BuildTasksModal.jsx";
 
 function AdminDashboard({ user }) {
   const userIsAdmin = isAdmin(user);
@@ -21,6 +22,7 @@ function AdminDashboard({ user }) {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [buildModalOpen, setBuildModalOpen] = useState(false);
 
   const loadData = async () => {
     setLoading(true);
@@ -140,6 +142,22 @@ function AdminDashboard({ user }) {
         editingId={editingId}
         saving={saving}
         resetForm={resetForm}
+      />
+
+      <div className="flex">
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={() => setBuildModalOpen(true)}
+        >
+          ✨ Generate tasks with AI
+        </button>
+      </div>
+
+      <BuildTasksModal
+        open={buildModalOpen}
+        onClose={() => setBuildModalOpen(false)}
+        onCommit={() => loadData()}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">

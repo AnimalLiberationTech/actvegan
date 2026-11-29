@@ -9,9 +9,9 @@
 
 ## 1. INFRA & STACK
 - **Project Identity:** **ActVegan (`actFTA`) Frontend** — activist action & task coordination platform (Vegetarian Union of Moldova / `AnimalLiberationTech`).
-- **Two-Directory Workspace (`~/projects/vegan/`):**
+- **Two-Directory Workspace:**
   - **Frontend (`actfta`):** Current repository — React 19 SPA (`actfta-frontend`).
-  - **Backend (`actfta-api`):** Sibling repository (`/Users/am/projects/vegan/actfta-api`). Provides Hexagonal REST API, SQLite/Appwrite DB, and JWT auth. For backend internals, see `../actfta-api/AGENTS.MD`.
+  - **Backend (`actfta-api`):** Sibling repository (`../actfta-api`). Provides Hexagonal REST API, SQLite/Appwrite DB, and JWT auth. For backend internals, see `../actfta-api/AGENTS.MD`.
 - **Frontend Stack:**
   - **Framework & Tooling:** React `19.2`, Vite `8.0`, Tailwind CSS v4 (`@tailwindcss/vite`), React Router v7 (`react-router-dom`).
   - **Data Fetching & State:** Axios `1.15` (centralized in `src/services/api.js`), custom React hooks (`src/hooks/useTasks.js`).
@@ -62,6 +62,27 @@
   - `GET /users/me` returns `display_name` — use `result.data.display_name || result.data.email` for the navbar username (not just `email`).
   - Backend domain error format: `{ detail: { error_code, message } }`. Extract: `detail?.message` → `detail` (string) → `error.message`.
   - Playwright E2E tests: `tests/telegram-auto-login.spec.ts`. Tests spin up their own Node HTTP server over `dist/`; no `webServer` entry in `playwright.config.ts` needed.
+- **`POST /tasks/build` — LLM Task Decomposition:**
+  - **Endpoint:** `POST /tasks/build` (auth-required, any enabled user).
+  - **Request:** `{ "text": "<free-form description of work>" }` (`Content-Type: application/json`).
+  - **Response:** `200 OK` with a JSON array of `TaskCreateRequest`-shaped objects ready to be fed into `POST /tasks/` one by one:
+    ```json
+    [
+      {
+        "title": "...",
+        "description": "...",
+        "type": "action" | "research" | "review",
+        "priority": "low" | "medium" | "high",
+        "time_required": "30m",
+        "skills": ["skill_name"],
+        "tools": ["tool_name"],
+        "blocked_by": []
+      }
+    ]
+    ```
+  - **`blocked_by` note:** The LLM internally computes inter-task dependencies as `blocked_by_indices` (0-based positions in its own output), but the endpoint returns `blocked_by: []` for every task because IDs are not assigned until after DB insertion. If you need to wire dependencies, POST tasks sequentially in array order and map each response `id` back using the original index.
+  - **Error cases:** `400` if the input is flagged malicious by the prompt-guard model; `502` if the LLM returns unparseable JSON.
+  - **Frontend implementation:** `taskAPI.buildTasks` (`src/services/api.js`) and `taskService.buildTasks` / `taskService.commitBuiltTasks` (`src/services/taskService.js`) power `BuildTasksModal` (`src/components/BuildTasksModal.jsx`), triggered from `AdminDashboard.jsx` via "Generate tasks with AI". Renders a two-step `<dialog>` (text input → editable draft preview list with remove/edit → sequential `POST /tasks/` batch creation).
 - **Active Frontend WIP & Known Issues:**
   - Frontend repo git repository setup (currently a standalone sibling directory).
   - `logo.png` is 1.46 MB — optimize before production deployment.
@@ -73,4 +94,4 @@
 - **Frontend Tooling:** Use Node.js `>= 20` and `npm`. Run `npm run dev` for dev server, `npm run build` for production bundle verification, `npm run lint` for ESLint, and `npx playwright test` for E2E tests.
 - **Login API Contract:** `POST /auth/login` expects JSON `{"email": "...", "password": "..."}` and returns `{"token": "...", "user_id": "...", "email": "..."}`.
 - **Telegram Auth API Contract:** `POST /auth/telegram` accepts two shapes — Mini App: `{"init_data": "<url-encoded-string>"}`, Login Widget: `{"id", "first_name", "auth_date", "hash", ...}`. Backend auto-discriminates by presence of `init_data`. On success returns the same `{"token", "user_id", "email"}` shape as login.
-- **Multi-Repo Sandboxes:** When running AI agents across both repositories, ensure access to both `~/projects/vegan/actfta` and `~/projects/vegan/actfta-api`.
+- **Multi-Repo Sandboxes:** When running AI agents across both repositories, ensure access to both `actfta` and `actfta-api`.
