@@ -65,6 +65,7 @@ Then update models in `src/models/` and services in `src/services/` to match.
 ```text
 actfta/
 ├── src/
+│   ├── brand/                 # Isolated branding system (brand.css, copy.js, statics.js, theme.js, index.js)
 │   ├── models/                # Domain normalizers & payload builders (Task.js, User.js)
 │   ├── services/              # Axios transport (api.js) + taskService.js & userService.js
 │   ├── hooks/                 # React state & optimistic operations (useTasks.js)
@@ -101,8 +102,14 @@ actfta/
 ## 5. Styling & Theme System
 
 - **Tailwind CSS v4:** Configured via `@tailwindcss/vite` in `vite.config.js` and `@import "tailwindcss";` in `src/index.css`.
+- **Isolated Branding System (`src/brand/`):** All branding styles, copy, and statics are compactly isolated in `src/brand/`:
+  - `brand.css`: Central brand tokens (primary, accents, surfaces, navigation, marketing palette, and heading/body typography).
+  - `copy.js`: All brand copy (names, taglines, hero copy, impact stats, donation options, auth titles, and dashboard slogans).
+  - `assets.js`: Brand static assets (mascot/logo, banners, favicons, sizing and position rules).
+  - `theme.js`: JavaScript theme tokens for canvas and motion widgets (e.g. `SlideCommit`).
+  - `index.js`: Unified barrel export (`brand`, `brandCopy`, `brandAssets`, `brandTheme`).
 - **Dark Mode:** Driven by class-free CSS variables on `:root` and `:root.dark`, persisted in `localStorage.theme`.
-- **Typography:** Local font `Neucha` loaded via `@font-face` in `src/index.css` for headlines and branding.
+- **Typography:** Local font `Neucha` loaded via `@font-face` in `src/brand/brand.css` for headlines and branding.
 
 ---
 

@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import BrandLogo from "./BrandLogo.jsx";
+import { brandCopy } from "../brand";
 
 function Navbar({ onLogout, username, darkMode, setDarkMode, isAdmin }) {
   return (
@@ -13,7 +14,7 @@ function Navbar({ onLogout, username, darkMode, setDarkMode, isAdmin }) {
             to={isAdmin ? "/admin" : "/dashboard"}
             className="nav-link shrink-0"
           >
-            Dashboard
+            {brandCopy.nav.dashboard}
           </NavLink>
           <div className="nav-user min-w-0 truncate" title={username}>👤 {username}</div>
           <button
@@ -30,7 +31,7 @@ function Navbar({ onLogout, username, darkMode, setDarkMode, isAdmin }) {
             onClick={onLogout}
             className="nav-button nav-logout shrink-0"
           >
-            Logout
+            {brandCopy.nav.logout}
           </button>
         </div>
       </div>

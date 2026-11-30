@@ -2,10 +2,10 @@
   position: relative;
   min-height: 100vh;
   padding: 24px clamp(24px, 5vw, 72px) 28px;
-  color: #1f241f;
+  color: var(--brand-public-text);
   background:
-    radial-gradient(circle at 78% 28%, rgba(183, 243, 107, 0.2), transparent 24rem),
-    #f4f3ed;
+    radial-gradient(circle at 78% 28%, var(--brand-public-glow), transparent 24rem),
+    var(--brand-public-bg);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -57,8 +57,8 @@
 .home-nav-cta {
   padding: 11px 17px;
   border-radius: 999px !important;
-  color: #f4f3ed !important;
-  background: #1f241f !important;
+  color: var(--brand-public-bg) !important;
+  background: var(--brand-public-text) !important;
 }
 
 .home-hero {
@@ -87,13 +87,13 @@
 }
 
 .home-hero-copy h1 span {
-  color: #899b75;
+  color: var(--brand-accent-text);
 }
 
 .home-description {
   max-width: 390px;
   margin: 32px 0 0;
-  color: #697066;
+  color: var(--brand-public-subtle);
   font-size: 17px;
   line-height: 1.55;
 }
@@ -120,7 +120,7 @@
   aspect-ratio: 1;
   right: 4%;
   top: 7%;
-  background: #dce8c5;
+  background: var(--brand-accent-sage);
 }
 
 .home-orb-small {
@@ -128,12 +128,12 @@
   aspect-ratio: 1;
   right: 0;
   bottom: 5%;
-  background: #b7f36b;
+  background: var(--brand-accent-lime);
 }
 
 .home-note {
   position: absolute;
-  color: #788170;
+  color: var(--brand-public-note);
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -158,11 +158,11 @@
   gap: 14px;
   min-width: 250px;
   padding: 20px 22px;
-  border: 1px solid rgba(31, 36, 31, 0.08);
+  border: 1px solid var(--brand-public-border);
   border-radius: 18px;
-  color: #f4f3ed;
-  background: rgba(31, 36, 31, 0.92);
-  box-shadow: 0 24px 60px rgba(31, 36, 31, 0.14);
+  color: var(--brand-public-bg);
+  background: color-mix(in srgb, var(--brand-public-text) 92%, transparent);
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--brand-public-text) 14%, transparent);
   transform: rotate(-7deg);
 }
 
@@ -172,8 +172,8 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #1f241f;
-  background: #b7f36b;
+  color: var(--brand-public-text);
+  background: var(--brand-accent-lime);
   font-weight: 700;
 }
 
@@ -188,14 +188,14 @@
 
 .home-art-card small {
   margin-top: 4px;
-  color: #abb3a7;
+  color: var(--brand-public-light-muted);
   font-size: 12px;
 }
 
 .home-footer {
   padding-top: 18px;
-  border-top: 1px solid rgba(31, 36, 31, 0.1);
-  color: #92998e;
+  border-top: 1px solid var(--brand-public-border);
+  color: var(--brand-public-footer);
   font-size: 11px;
 }
 

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import API from "../services/api.js";
 import BrandLogo from "../components/BrandLogo.jsx";
+import { brandCopy } from "../brand";
 
 function Login({ onLogin, onSwitchToRegister }) {
   const [email, setEmail] = useState("");
@@ -61,8 +62,8 @@ function Login({ onLogin, onSwitchToRegister }) {
       <div className="panel w-full max-w-[440px] p-6 sm:p-10">
         <div className="auth-brand">
           <BrandLogo size="lg" />
-          <h1>Welcome back</h1>
-          <p>Log in to manage your tasks</p>
+          <h1>{brandCopy.auth.loginTitle}</h1>
+          <p>{brandCopy.auth.loginSubtitle}</p>
         </div>
 
         {error && (

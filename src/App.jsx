@@ -14,6 +14,7 @@ import Donate from "./pages/Donate.jsx";
 import TelegramLogin from "./components/TelegramLogin.jsx";
 import { useTelegramApp } from "./hooks/useTelegramApp.js";
 import { isAdmin } from "./models/policies.js";
+import { brandCopy } from "./brand";
 import "./index.css";
 
 function App() {
@@ -32,6 +33,10 @@ function App() {
   const [darkMode, setDarkMode] = useState(
     localStorage.getItem("theme") === "dark"
   );
+
+  useEffect(() => {
+    document.title = brandCopy.meta.appName;
+  }, []);
 
   const [username, setUsername] = useState("");
   const [currentUser, setCurrentUser] = useState(null);
@@ -232,7 +237,10 @@ function App() {
 
   const taskDashboard = (
     <div className="panel dashboard-panel">
-      <div className="mb-6"><h1>Task Manager</h1><p>Let's do more for the animals! Together.</p></div>
+      <div className="mb-6">
+        <h1>{brandCopy.dashboard.title}</h1>
+        <p>{brandCopy.dashboard.subtitle}</p>
+      </div>
 
       {error && (
         <div className="notice notice-error">{error}</div>

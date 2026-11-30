@@ -84,6 +84,13 @@ function BuildTasksModal({ open, onClose, onCommit }) {
     }
   }, [open]);
 
+  const handleClose = () => {
+    setText("");
+    setDrafts(null);
+    setError(null);
+    onClose();
+  };
+
   // Close on native dialog cancel (Escape key)
   useEffect(() => {
     const el = dialogRef.current;
@@ -92,13 +99,6 @@ function BuildTasksModal({ open, onClose, onCommit }) {
     el.addEventListener("cancel", handleCancel);
     return () => el.removeEventListener("cancel", handleCancel);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const handleClose = () => {
-    setText("");
-    setDrafts(null);
-    setError(null);
-    onClose();
-  };
 
   const handleGenerate = async (e) => {
     e.preventDefault();

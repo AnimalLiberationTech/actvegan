@@ -83,9 +83,13 @@
   - **`blocked_by` note:** The LLM internally computes inter-task dependencies as `blocked_by_indices` (0-based positions in its own output), but the endpoint returns `blocked_by: []` for every task because IDs are not assigned until after DB insertion. If you need to wire dependencies, POST tasks sequentially in array order and map each response `id` back using the original index.
   - **Error cases:** `400` if the input is flagged malicious by the prompt-guard model; `502` if the LLM returns unparseable JSON.
   - **Frontend implementation:** `taskAPI.buildTasks` (`src/services/api.js`) and `taskService.buildTasks` / `taskService.commitBuiltTasks` (`src/services/taskService.js`) power `BuildTasksModal` (`src/components/BuildTasksModal.jsx`), triggered from `AdminDashboard.jsx` via "Generate tasks with AI". Renders a two-step `<dialog>` (text input → editable draft preview list with remove/edit → sequential `POST /tasks/` batch creation).
+- **How to Rebrand:**
+  - To rebrand the platform for a different cause or organization:
+    - **Change copy:** Edit strings in `src/brand/copy.js`.
+    - **Change palette & typography:** Update CSS variables in `src/brand/brand.css` and JS tokens in `src/brand/theme.js`.
+    - **Change logo / mascot:** Replace the logo file or update the config in `src/brand/statics.js`.
 - **Active Frontend WIP & Known Issues:**
   - Frontend repo git repository setup (currently a standalone sibling directory).
-  - `logo.png` is 1.46 MB — optimize before production deployment.
 
 ## 4. TOOLING GOTCHAS
 - **Common `CHANGELOG.md`:** Keep only a single common `CHANGELOG.md` synchronized across both repos (`actfta` and `actfta-api`), newest entries first.

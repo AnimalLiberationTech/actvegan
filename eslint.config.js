@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'dist/**', 'playwright-report', 'playwright-report/**', 'test-results', 'test-results/**']),
   // Node config files (vite, playwright, eslint itself) — use Node globals
   {
     files: ['vite.config.js', 'playwright.config.ts', 'eslint.config.js'],

@@ -2,6 +2,20 @@
 
 All notable changes across `actfta-api` (backend) and `actfta` (frontend) are documented here, newest first.
 
+## 2026-11-30
+
+- **Logo Asset Optimization (`actfta`):**
+  - Optimized `src/assets/logo.png` from 1.46 MB to 114 KB (92% size reduction) to improve initial bundle loading and web performance.
+- **Compact Branding Isolation (`actfta`):**
+  - Isolated all brand styling, copy, and statics into a dedicated, modular `src/brand/` architecture:
+    - `src/brand/brand.css`: Centralized CSS variables for theme palette (light & dark), authenticated navigation, public marketing pages, accents, and `@font-face` display typography.
+    - `src/brand/copy.js`: Centralized brand metadata, navigation labels, marketing/hero copy, impact stats, donation options, task dashboard slogans, and authentication text.
+    - `src/brand/assets.js`: Centralized brand assets (mascot/logo, sizing, positioning, background, banners, favicons).
+    - `src/brand/theme.js`: JavaScript tokens for interactive and canvas components (e.g. `SlideCommit`).
+    - `src/brand/index.js`: Unified barrel export (`brand`, `brandCopy`, `brandAssets`, `brandTheme`).
+  - Refactored `BrandLogo`, `PublicNav`, `Navbar`, `Home`, `Stats`, `Donate`, `Login`, `Register`, `TelegramLogin`, and `App` to consume the brand configuration.
+  - Dynamically synchronized `document.title` to `brand.meta.appName` on startup.
+
 ## 2026-11-29
 
 - **AI Task Decomposition (`actfta`, `actfta-api`):**

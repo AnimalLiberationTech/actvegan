@@ -2,10 +2,13 @@ import Noise from "../components/Noise.jsx";
 import SlideCommit from "../components/SlideCommit.jsx";
 import { Link } from "react-router-dom";
 import BrandLogo from "../components/BrandLogo.jsx";
+import { brandCopy, brandTheme } from "../brand";
 import "./Home.css";
 
 function Home() {
   const isAuthenticated = Boolean(localStorage.getItem("token"));
+  const { home, meta, nav } = brandCopy;
+  const currentYear = new Date().getFullYear();
 
   // Navigate to the target route. In Telegram's webview, React Router's navigate()
   // called from inside a setTimeout/.then() chain can leave a blank frame because
@@ -30,53 +33,57 @@ function Home() {
       <nav className="home-nav">
         <div className="home-brand">
           <BrandLogo />
-          <span>act vegan</span>
+          <span>{meta.navTitle}</span>
         </div>
         <div className="home-nav-actions">
           <Link
             to="/stats"
-            className="hidden text-sm text-[#65705f] transition-colors hover:text-[#1f241f] sm:block"
+            className="hidden text-sm text-[var(--brand-public-muted)] transition-colors hover:text-[var(--brand-public-text)] sm:block"
           >
-            Stats
+            {nav.stats}
           </Link>
           <Link
             to="/donate"
-            className="hidden text-sm text-[#65705f] transition-colors hover:text-[#1f241f] sm:block"
+            className="hidden text-sm text-[var(--brand-public-muted)] transition-colors hover:text-[var(--brand-public-text)] sm:block"
           >
-            Donate
+            {nav.donate}
           </Link>
           <button type="button" onClick={() => { window.location.href = "/login"; }}>
-            Log in
+            {nav.login}
           </button>
           <button
             type="button"
             className="home-nav-cta"
             onClick={() => { window.location.href = "/register"; }}
           >
-            Get started
+            {nav.getStarted}
           </button>
         </div>
       </nav>
 
       <section className="home-hero">
         <div className="home-hero-copy">
-          <h1> to a <span className="color-muted">kinder</span> world
-            in <span className="color-muted">small</span> steps
+          <h1>
+            {home.hero.titlePrefix}
+            <span className="color-muted">{home.hero.titleHighlight1}</span>
+            {home.hero.titleMiddle}
+            <span className="color-muted">{home.hero.titleHighlight2}</span>
+            {home.hero.titleSuffix}
           </h1>
           <p className="home-description">
-            We are a diverse collective of vegans teaming up to act towards the goals that matter to us.
+            {home.hero.description}
           </p>
           <div className="home-action">
             <SlideCommit
-              label={isAuthenticated ? "Slide to open dashboard" : "Slide to get started"}
-              doneLabel="Let&apos;s go"
-              errorLabel="please log in"
+              label={isAuthenticated ? home.action.slideLabelAuth : home.action.slideLabelUnauth}
+              doneLabel={home.action.slideDoneLabel}
+              errorLabel={home.action.slideErrorLabel}
               onDone={goNext}
               width={390}
               height={58}
-              trackColor="#1f241f"
-              handleColor="#f5f4ef"
-              successColor="#b7f36b"
+              trackColor={brandTheme.slide.trackColor}
+              handleColor={brandTheme.slide.handleColor}
+              successColor={brandTheme.slide.successColor}
             />
           </div>
         </div>
@@ -84,14 +91,14 @@ function Home() {
         <div className="home-hero-art" aria-hidden="true">
           <div className="home-orb home-orb-large" />
           <div className="home-orb home-orb-small" />
-          <div className="home-note home-note-top">focus / 01</div>
-          <div className="home-note home-note-bottom">one thing at a time</div>
+          <div className="home-note home-note-top">{home.art.noteTop}</div>
+          <div className="home-note home-note-bottom">{home.art.noteBottom}</div>
           <div className="home-art-card">
             <BrandLogo size="lg" className="absolute -top-24 right-5 rotate-[12deg] opacity-95" />
             <span className="home-art-check">✓</span>
             <span>
-              <strong>Today</strong>
-              <small>3 meaningful actions</small>
+              <strong>{home.art.cardBadge}</strong>
+              <small>{home.art.cardSubtext}</small>
             </span>
           </div>
         </div>
@@ -99,7 +106,7 @@ function Home() {
 
       <footer className="home-footer">
         <span></span>
-        <span>© {new Date().getFullYear()} Vegetarian Union of Moldova</span>
+        <span>{meta.copyright(currentYear)}</span>
       </footer>
     </main>
   );

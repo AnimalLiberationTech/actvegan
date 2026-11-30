@@ -1,0 +1,126 @@
+/**
+ * Brand Stylesheet: ActVegan / actFTA
+ *
+ * Centralized design tokens and typography for the brand.
+ * Modifying colors, fonts, or radii here updates the application globally.
+ */
+
+@font-face {
+  font-family: "Neucha";
+  src: url("../assets/fonts/NeuchaExtended-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Typography */
+  --brand-font-heading: "Neucha", "Comic Sans MS", cursive;
+  --brand-font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* App Theme Tokens (Light) */
+  --brand-primary: #39734d;
+  --brand-primary-hover: #2f603f;
+  --brand-danger: #c54848;
+
+  --brand-page-bg: #f4f7f3;
+  --brand-surface: #ffffff;
+  --brand-surface-subtle: #eef4ee;
+  --brand-text: #1d2a22;
+  --brand-muted: #66756a;
+  --brand-border: #d5e0d7;
+  --brand-shadow: 0 16px 40px rgba(29, 51, 36, 0.08);
+  --brand-radius: 16px;
+
+  /* Authenticated App Navigation Tokens */
+  --brand-nav-bg: #1e3326;
+  --brand-nav-user: #c7d7ca;
+  --brand-nav-text: #dbe8dd;
+  --brand-nav-btn: #2b4934;
+  --brand-nav-logout: #a83e45;
+
+  /* Public / Marketing Palette (Home, Stats, Donate, PublicNav) */
+  --brand-public-bg: #f4f3ed;
+  --brand-public-glow: rgba(183, 243, 107, 0.2);
+  --brand-public-text: #1f241f;
+  --brand-public-muted: #65705f;
+  --brand-public-subtle: #697066;
+  --brand-public-light-muted: #abb3a7;
+  --brand-public-note: #788170;
+  --brand-public-footer: #92998e;
+  --brand-public-border: rgba(31, 36, 31, 0.1);
+
+  /* Accents & Highlights */
+  --brand-accent-text: #899b75;
+  --brand-accent-lime: #b7f36b;
+  --brand-accent-sage: #dce8c5;
+
+  /* Brand Logo Mascot Badge */
+  --brand-logo-bg: #f4f0e2;
+
+  /* Interactive Slide Commitment Slider Tokens */
+  --brand-slide-track: #1f241f;
+  --brand-slide-handle: #f5f4ef;
+  --brand-slide-success: #b7f36b;
+  --brand-slide-danger: #e5484d;
+}
+
+:root.dark {
+  /* App Theme Tokens (Dark) */
+  --brand-primary: #77c98d;
+  --brand-primary-hover: #91dca4;
+  --brand-danger: #f07d7d;
+
+  --brand-page-bg: #111a15;
+  --brand-surface: #1a2720;
+  --brand-surface-subtle: #223329;
+  --brand-text: #edf5ee;
+  --brand-muted: #a7b8aa;
+  --brand-border: #34483a;
+  --brand-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Brand Utility Classes for Public & Marketing Pages ── */
+
+.brand-public-page {
+  background-color: var(--brand-public-bg);
+  color: var(--brand-public-text);
+}
+
+.brand-public-text {
+  color: var(--brand-public-text);
+}
+
+.brand-public-muted {
+  color: var(--brand-public-muted);
+}
+
+.brand-public-subtle {
+  color: var(--brand-public-subtle);
+}
+
+.brand-public-light-muted {
+  color: var(--brand-public-light-muted);
+}
+
+.brand-accent-text {
+  color: var(--brand-accent-text);
+}
+
+.brand-accent-lime-text {
+  color: var(--brand-accent-lime);
+}
+
+.brand-accent-sage-bg {
+  background-color: var(--brand-accent-sage);
+}
+
+.brand-public-dark-card {
+  background-color: var(--brand-public-text);
+  color: var(--brand-public-bg);
+}
+
+.brand-public-btn-primary {
+  background-color: var(--brand-public-text);
+  color: var(--brand-public-bg);
+}

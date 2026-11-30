@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useTelegramApp } from "../hooks/useTelegramApp.js";
 import { taskAPI } from "../services/api.js";
 import BrandLogo from "./BrandLogo.jsx";
+import { brandCopy } from "../brand";
 
 /**
  * Handles automatic Telegram authentication when the app is opened inside Telegram.
@@ -57,15 +58,15 @@ function TelegramLogin({ onLogin, onFallback }) {
       <div className="panel w-full max-w-[440px] p-6 sm:p-10 text-center">
         <div className="auth-brand">
           <BrandLogo size="lg" />
-          <h1>act vegan</h1>
+          <h1>{brandCopy.auth.telegramTitle}</h1>
         </div>
         {status === "idle" && (
-          <p className="text-[var(--muted)]">Connecting to Telegram…</p>
+          <p className="text-[var(--muted)]">{brandCopy.auth.telegramConnecting}</p>
         )}
         {status === "authenticating" && (
           <div>
             <p className="loading-state text-[var(--muted)]">
-              Signing you in with Telegram…
+              {brandCopy.auth.telegramSigningIn}
             </p>
             {tgUser && (
               <p className="mt-2 text-sm text-[var(--muted)]">
@@ -76,12 +77,12 @@ function TelegramLogin({ onLogin, onFallback }) {
           </div>
         )}
         {status === "success" && (
-          <p className="text-[var(--primary)] font-semibold">✓ Signed in!</p>
+          <p className="text-[var(--primary)] font-semibold">{brandCopy.auth.telegramSuccess}</p>
         )}
         {status === "error" && (
           <div>
             <p className="text-[var(--danger)]">{error}</p>
-            <p className="text-sm text-[var(--muted)] mt-1">Redirecting to login…</p>
+            <p className="text-sm text-[var(--muted)] mt-1">{brandCopy.auth.telegramFallback}</p>
           </div>
         )}
       </div>
