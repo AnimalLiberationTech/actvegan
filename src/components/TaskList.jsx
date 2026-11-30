@@ -1,3 +1,4 @@
+import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import TaskItem from "./TaskItem";
 
 function TaskList({
@@ -18,7 +19,22 @@ function TaskList({
   handleDelete,
   setEditId,
   setError,
+  onReorder,
 }) {
+  const handleDragEnd = (result) => {
+    const { destination, source } = result;
+    if (
+      !destination ||
+      (destination.droppableId === source.droppableId &&
+        destination.index === source.index)
+    ) {
+      return;
+    }
+    if (onReorder) {
+      onReorder(source.index, destination.index);
+    }
+  };
+
   return (
     <>
      
@@ -46,33 +62,66 @@ function TaskList({
             ))}
           </div>
 
-         
+          {tasks.length > 1 && (
+            <p className="mb-2 text-xs text-[var(--muted)]">
+              {filter === "all"
+                ? "Drag tasks using the handle to reorder your queue."
+                : "Switch filter to \"All\" to drag and reorder tasks."}
+            </p>
+          )}
+
           {filteredTasks.length === 0 ? (
             <p className="empty-state">
               No {filter} tasks found.
             </p>
           ) : (
-            
-            <div className="grid gap-2.5">
-              {filteredTasks.map((t) => (
-                <TaskItem
-                  key={t.id}
-                  t={t}
-                  editId={editId}
-                  editText={editText}
-                  setEditText={setEditText}
-                  updatingId={updatingId}
-                  togglingId={togglingId}
-                  deletingId={deletingId}
-                  addingTask={addingTask}
-                  handleToggle={handleToggle}
-                  handleUpdate={handleUpdate}
-                  handleDelete={handleDelete}
-                  setEditId={setEditId}
-                  setError={setError}
-                />
-              ))}
-            </div>
+            <DragDropContext onDragEnd={handleDragEnd}>
+              <Droppable droppableId="tasks-list">
+                {(provided) => (
+                  <div
+                    ref={provided.innerRef}
+                    {...provided.droppableProps}
+                    className="grid gap-2.5"
+                  >
+                    {filteredTasks.map((t, index) => (
+                      <Draggable
+                        key={String(t.id)}
+                        draggableId={String(t.id)}
+                        index={index}
+                        isDragDisabled={filter !== "all" || Boolean(editId)}
+                      >
+                        {(dragProvided, snapshot) => (
+                          <div
+                            ref={dragProvided.innerRef}
+                            {...dragProvided.draggableProps}
+                          >
+                            <TaskItem
+                              t={t}
+                              editId={editId}
+                              editText={editText}
+                              setEditText={setEditText}
+                              updatingId={updatingId}
+                              togglingId={togglingId}
+                              deletingId={deletingId}
+                              addingTask={addingTask}
+                              handleToggle={handleToggle}
+                              handleUpdate={handleUpdate}
+                              handleDelete={handleDelete}
+                              setEditId={setEditId}
+                              setError={setError}
+                              dragHandleProps={dragProvided.dragHandleProps}
+                              isDragging={snapshot.isDragging}
+                              isDragDisabled={filter !== "all" || Boolean(editId)}
+                            />
+                          </div>
+                        )}
+                      </Draggable>
+                    ))}
+                    {provided.placeholder}
+                  </div>
+                )}
+              </Droppable>
+            </DragDropContext>
           )}
         </>
       )}

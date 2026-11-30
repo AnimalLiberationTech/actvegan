@@ -11,6 +11,8 @@ const DEFAULT_TASK = {
   skills: [],
   extra: {},
   created_at: null,
+  updated_at: null,
+  position: 0,
 };
 
 export function createTask(data = {}) {

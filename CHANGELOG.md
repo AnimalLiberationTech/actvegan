@@ -2,19 +2,29 @@
 
 All notable changes across `actfta-api` (backend) and `actfta` (frontend) are documented here, newest first.
 
-## 2026-11-30
+## 2026-12-01
 
-- **Logo Asset Optimization (`actfta`):**
-  - Optimized `src/assets/logo.png` from 1.46 MB to 114 KB (92% size reduction) to improve initial bundle loading and web performance.
-- **Compact Branding Isolation (`actfta`):**
-  - Isolated all brand styling, copy, and statics into a dedicated, modular `src/brand/` architecture:
-    - `src/brand/brand.css`: Centralized CSS variables for theme palette (light & dark), authenticated navigation, public marketing pages, accents, and `@font-face` display typography.
-    - `src/brand/copy.js`: Centralized brand metadata, navigation labels, marketing/hero copy, impact stats, donation options, task dashboard slogans, and authentication text.
-    - `src/brand/assets.js`: Centralized brand assets (mascot/logo, sizing, positioning, background, banners, favicons).
-    - `src/brand/theme.js`: JavaScript tokens for interactive and canvas components (e.g. `SlideCommit`).
-    - `src/brand/index.js`: Unified barrel export (`brand`, `brandCopy`, `brandAssets`, `brandTheme`).
-  - Refactored `BrandLogo`, `PublicNav`, `Navbar`, `Home`, `Stats`, `Donate`, `Login`, `Register`, `TelegramLogin`, and `App` to consume the brand configuration.
-  - Dynamically synchronized `document.title` to `brand.meta.appName` on startup.
+- **Drag-and-Drop Task Reordering (`actfta`, `actfta-api`):**
+  - **Frontend (`actfta`):**
+    - Integrated `@hello-pangea/dnd` for smooth, accessible drag-and-drop task reordering on `/dashboard`.
+    - Added `taskAPI.getMyTasks()` (`GET /tasks/mine`) and `taskAPI.reorderMyTasks(taskIds)` (`PATCH /tasks/mine/reorder`) in `src/services/api.js`.
+    - Added `taskService.getMyTasks()` and `taskService.reorderTasks(taskIds)` in `src/services/taskService.js`.
+    - Added `reorderTasks` in `useTasks.js` with optimistic UI reordering and automatic rollback on server error.
+    - Added a vertical grip drag handle (`GripVerticalIcon` from `@hugeicons/core-free-icons`) to `TaskItem.jsx` with active drag elevation (`ring-2 ring-[var(--primary)] shadow-md`) and disabled indicator when filtered.
+    - Synchronized `DEFAULT_TASK` in `src/models/Task.js` to track `position: 0` and `updated_at: null`.
+  - **Backend (`actfta-api`):**
+    - Added `position: int` (default `0`) and `updated_at: datetime` to `UserTask` (`src/domain/user_task.py`).
+    - New assignments are appended at the end of the user's list (`position = current row count`).
+    - `get_tasks_for_user` now orders by `position ASC`.
+    - Implemented `reorder_tasks(db, user_id, task_ids)` in `src/services/user_task_service.py`; unassigned task IDs are silently skipped.
+    - Added `get_assigned_tasks(user_id)` and `reorder_assigned_tasks(user_id, task_ids)` to `DBPort` (`src/ports/db_port.py`), `MySQLAdapter` (`src/adapters/database/mysql.py`), and `SqliteAdapter` (`src/adapters/database/sqlite.py`).
+    - Added `get_assigned_tasks` and `reorder_assigned_tasks` delegation to `TaskService` (`src/services/task_service.py`).
+    - Added `GET /tasks/mine` (assigned tasks sorted by position) and `PATCH /tasks/mine/reorder` (body: ordered `list[str]` of task IDs → positions 0, 1, 2 …) to `src/api/routers/tasks.py`.
+    - Fixed route path parameter types from `int` to `str` on `DELETE /tasks/{task_id}`, `PUT /tasks/{task_id}`, and `PATCH /tasks/{task_id}/toggle` to support UUID string IDs.
+    - Added integration tests for `/tasks/mine` and `/tasks/mine/reorder` in `src/tests/test_tasks_router.py`.
+    - Generated Alembic migration `1d51a49a561f` adding `position` and `updated_at` columns to `user_tasks`.
+
+## 2026-11-30
 
 ## 2026-11-29
 

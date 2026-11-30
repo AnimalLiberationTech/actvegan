@@ -40,6 +40,29 @@ export const taskAPI = {
     }
   },
 
+  async getMyTasks() {
+    try {
+      const response = await API.get("/tasks/mine");
+      return { success: true, data: response.data };
+    } catch (error) {
+      return { success: false, error: error.message };
+    }
+  },
+
+  async reorderMyTasks(taskIds) {
+    try {
+      const response = await API.patch("/tasks/mine/reorder", taskIds);
+      return { success: true, data: response.data };
+    } catch (error) {
+      const detail = error.response?.data?.detail;
+      const message =
+        (typeof detail === "object" && detail?.message) ||
+        (typeof detail === "string" && detail) ||
+        error.message;
+      return { success: false, error: message };
+    }
+  },
+
   async createTask(task) {
     try {
       const response = await API.post("/tasks/", task);

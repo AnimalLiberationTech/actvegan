@@ -15,7 +15,7 @@
 - **Frontend Stack:**
   - **Framework & Tooling:** React `19.2`, Vite `8.0`, Tailwind CSS v4 (`@tailwindcss/vite`), React Router v7 (`react-router-dom`).
   - **Data Fetching & State:** Axios `1.15` (centralized in `src/services/api.js`), custom React hooks (`src/hooks/useTasks.js`).
-  - **UI & Animation:** Motion (`motion/react`), Hugeicons (`@hugeicons/react`, `@hugeicons/core-free-icons`), local display font `Neucha` (`src/assets/fonts/NeuchaExtended-Regular.woff2`).
+  - **UI, DnD & Animation:** Motion (`motion/react`), Drag-and-Drop (`@hello-pangea/dnd`), Hugeicons (`@hugeicons/react`, `@hugeicons/core-free-icons`), local display font `Neucha` (`src/assets/fonts/NeuchaExtended-Regular.woff2`).
   - **Testing & Quality:** ESLint 9 (`eslint.config.js`), Playwright E2E (`@playwright/test`, `playwright.config.ts`).
 - **Key Backend Stack & Integration Info:**
   - Python `3.14`, FastAPI `0.141.1`, Uvicorn, SQLModel + SQLite (`tasks.db`) / Appwrite Cloud Frankfurt (`TablesDB`).
@@ -37,7 +37,8 @@
   - **Transport Layer (`src/services/api.js`):** Axios client attaching `Authorization: Bearer <token>` from `localStorage.token`. Clears token and reloads on `401 Unauthorized`.
   - **Service Layer (`src/services/`):** `taskService.js`, `userService.js` encapsulating API calls.
   - **Domain / Model Layer (`src/models/`):** `Task.js` (`createTask`, `toTaskCreatePayload`, `toTaskUpdatePayload`), `User.js` (`createUser`). Normalizes backend payloads for React UI state.
-  - **Hook Layer (`src/hooks/useTasks.js`):** Manages task lists, filters, creation, toggling, and optimistic UI updates.
+  - **Hook Layer (`src/hooks/useTasks.js`):** Manages task lists, filters, creation, toggling, and optimistic UI updates (including drag-and-drop reordering via `reorderTasks`).
+  - **Task Reordering (`src/components/TaskList.jsx`, `src/components/TaskItem.jsx`):** Drag-and-drop via `@hello-pangea/dnd` reorders assigned tasks (`PATCH /tasks/mine/reorder`) optimistically, with drag handle in `TaskItem` and automatic rollback on error. Active in the "All" filter view.
 - **Auth-Gated Routing & Roles (`src/App.jsx`):**
   - App waits for `GET /users/me` (`userReady`) before determining role landing routes.
   - `disabled`: Default state for self-registered users awaiting admin approval. Redirected from action features until enabled.

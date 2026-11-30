@@ -67,6 +67,7 @@ function App() {
     deleteTask,
     updateTask,
     toggleTask,
+    reorderTasks,
   } = useTasks();
 
  
@@ -187,6 +188,15 @@ function App() {
     }
   };
 
+  const handleReorder = async (sourceIndex, destinationIndex) => {
+    if (sourceIndex === destinationIndex) return;
+    const items = Array.from(tasks);
+    const [moved] = items.splice(sourceIndex, 1);
+    items.splice(destinationIndex, 0, moved);
+    const newTaskIds = items.map((t) => t.id);
+    await reorderTasks(newTaskIds);
+  };
+
   const showSuccess = (msg) => {
     setSuccessMsg(msg);
     setTimeout(() => setSuccessMsg(null), 2000);
@@ -279,6 +289,7 @@ function App() {
         handleDelete={handleDelete}
         setEditId={setEditId}
         setError={setError}
+        onReorder={handleReorder}
       />
     </div>
   );

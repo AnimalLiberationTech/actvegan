@@ -13,6 +13,20 @@ export const taskService = {
     return { success: true, data: result.data.map(createTask) };
   },
 
+  async getMyTasks() {
+    const result = await taskAPI.getMyTasks();
+    if (!result.success) return result;
+
+    return { success: true, data: result.data.map(createTask) };
+  },
+
+  async reorderTasks(taskIds) {
+    const result = await taskAPI.reorderMyTasks(taskIds);
+    if (!result.success) return result;
+
+    return { success: true, data: result.data.map(createTask) };
+  },
+
   async createTask(input) {
     const result = await taskAPI.createTask(toTaskCreatePayload(input));
     if (!result.success) return result;

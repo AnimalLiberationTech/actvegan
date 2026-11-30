@@ -1,3 +1,6 @@
+import { HugeiconsIcon } from "@hugeicons/react";
+import { GripVerticalIcon } from "@hugeicons/core-free-icons";
+
 function TaskItem({
   t,
   editId,
@@ -12,12 +15,29 @@ function TaskItem({
   handleDelete,
   setEditId,
   setError,
+  dragHandleProps,
+  isDragging = false,
+  isDragDisabled = false,
 }) {
   return (
     <div
-      className={`task-item ${t.completed ? "is-complete" : ""} flex-wrap sm:flex-nowrap`}
+      className={`task-item ${t.completed ? "is-complete" : ""} ${
+        isDragging ? "ring-2 ring-[var(--primary)] shadow-md bg-[var(--surface-subtle)]" : ""
+      } flex-wrap sm:flex-nowrap items-center`}
     >
-      
+      <div
+        {...(isDragDisabled ? {} : dragHandleProps)}
+        className={`task-drag-handle flex items-center justify-center p-1 -ml-1 select-none transition-colors ${
+          isDragDisabled
+            ? "opacity-30 cursor-not-allowed text-[var(--muted)]"
+            : "cursor-grab active:cursor-grabbing text-[var(--muted)] hover:text-[var(--page-text)]"
+        }`}
+        title={isDragDisabled ? "Switch filter to All to reorder" : "Drag to reorder"}
+        aria-label={isDragDisabled ? "Reordering disabled" : "Drag to reorder"}
+      >
+        <HugeiconsIcon icon={GripVerticalIcon} size={18} />
+      </div>
+
       <div className="task-body">
         <input
           type="checkbox"
