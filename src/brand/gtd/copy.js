@@ -77,7 +77,8 @@ export const brandCopy = {
     title: "A better way to",
     titleHighlight: "get things done.",
     description:
-      "GTD is a focused task workspace designed to make planning simpler and follow-through more reliable.",
+      "GTD is a task workspace grounded in science and decades of management experience of the most successful leaders and CEOs, " +
+      "designed to make planning simpler and follow-through more reliable.",
     seeWaysButton: "Explore the workspace",
     seeApproachButton: "See how it works",
     asideQuote: "Clarity creates the space to do your best work.",

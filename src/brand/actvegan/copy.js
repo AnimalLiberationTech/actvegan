@@ -9,7 +9,7 @@ export const brandCopy = {
   // Global identity & metadata
   meta: {
     appName: "Act Vegan",
-    shortName: "actFTA",
+    shortName: "ActVegan",
     navTitle: "act vegan",
     tagline: "Activist action & task coordination",
     organization: "Vegetarian Union of Moldova",
@@ -59,7 +59,7 @@ export const brandCopy = {
     title: "Actions add up",
     titleHighlight: "when we can see them.",
     description:
-      "actFTA is built around a simple idea: meaningful change starts with practical actions. This page makes the work behind that idea easier to understand.",
+      "ActVegan is built around a simple idea: meaningful change starts with practical actions. This page makes the work behind that idea easier to understand.",
     whatWeMeasure: "What we measure",
     metrics: [
       { label: "Focus", value: "One useful action at a time" },
@@ -94,7 +94,7 @@ export const brandCopy = {
     title: "Help make",
     titleHighlight: "good action easier.",
     description:
-      "actFTA is a small, purpose-driven project. Your support helps us keep the product calm, useful, and accessible to the people doing the work.",
+      "ActVegan is a small, purpose-driven project. Your support helps us be better and acheive more for the animals.",
     seeWaysButton: "See ways to help",
     seeApproachButton: "See our approach",
     asideQuote: "Small, steady support gives good ideas room to grow.",
@@ -109,7 +109,7 @@ export const brandCopy = {
       },
       {
         title: "Share the work",
-        text: "Invite someone who cares about practical progress to use actFTA with you.",
+        text: "Invite someone who cares about practical progress to use ActVegan with you.",
         action: "Tell a friend",
       },
       {
