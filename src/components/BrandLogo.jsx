@@ -13,6 +13,8 @@ function BrandLogo({ className = "", size = "sm" }) {
       <img
         src={logo.src}
         alt={logo.alt}
+        width="100"
+        height="100"
         className="absolute left-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 object-cover"
         style={{
           top: logo.position.top,

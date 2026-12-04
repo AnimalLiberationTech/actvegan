@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "./brand/brand.css";
+@import "./brand/actvegan/brand.css";
 
 :root {
   color-scheme: light;
@@ -67,10 +67,10 @@ button:disabled, input:disabled, textarea:disabled, select:disabled { cursor: no
 textarea.control { min-height: 92px; resize: vertical; }
 .btn { min-height: 42px; padding: 9px 16px; border: 1px solid transparent; border-radius: 10px; font-weight: 700; transition: background .2s, border-color .2s, color .2s, transform .2s; }
 .btn:hover:not(:disabled) { transform: translateY(-1px); }
-.btn-primary { color: #fff; background: var(--primary); }
+.btn-primary { color: var(--brand-primary-contrast, #fff); background: var(--primary); }
 .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
 .btn-secondary { color: var(--page-text); background: transparent; border-color: var(--border); }
-.btn-danger { color: #fff; background: var(--danger); }
+.btn-danger { color: var(--brand-danger-contrast, #fff); background: var(--danger); }
 .btn-link { padding: 4px; color: var(--primary); background: none; border: 0; font-weight: 700; }
 .field-toggle { min-height: 32px; padding: 6px 12px; color: var(--muted); background-color: var(--surface-subtle); border: 1px solid var(--border); border-radius: 999px; font-size: .8125rem; font-weight: 600; transition: background-color .2s, border-color .2s, color .2s; }
 @media (hover: hover) {

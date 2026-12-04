@@ -1,3 +1,3 @@
-export { brandCopy } from "./copy.js";
-export { brandAssets } from "./assets.js";
-export { brandTheme } from "./theme.js";
+export { brandCopy } from "./actvegan/index.js";
+export { brandAssets } from "./actvegan/index.js";
+export { brandTheme } from "./actvegan/index.js";

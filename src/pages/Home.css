@@ -172,7 +172,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: var(--brand-public-text);
+  color: var(--brand-public-on-accent, var(--brand-public-text));
   background: var(--brand-accent-lime);
   font-weight: 700;
 }
@@ -188,7 +188,7 @@
 
 .home-art-card small {
   margin-top: 4px;
-  color: var(--brand-public-light-muted);
+  color: var(--brand-public-art-muted, var(--brand-public-light-muted));
   font-size: 12px;
 }
 

@@ -2,7 +2,24 @@
 
 All notable changes across `actfta-api` (backend) and `actfta` (frontend) are documented here, newest first.
 
+## 2026-12-02
+
+- **Non-Interactive VPS Deployment (`actfta-api`):**
+  - Restricted passwordless sudo to restarting `actfta.service`, checked permission before deployment, and verified service status and API readiness without sudo.
+- **Reliable VPS Database Migration (`actfta-api`):**
+  - Fixed the `user_tasks` migration to backfill existing assignments before enforcing non-null columns, and made deployment run Alembic with locked production dependencies.
+
 ## 2026-12-01
+
+- **Alternative GTD Branding & Multi-Brand Architecture (`actfta`):**
+  - Restructured `src/brand/` into modular brand configurations (`src/brand/actvegan/` and `src/brand/gtd/`), re-exported via `src/brand/index.js` with ActVegan active by default.
+  - Implemented sleek business-style Getting Things Done (GTD) brand assets, copy, theme tokens, and CSS tokens in `src/brand/gtd/` (`copy.js`, `assets.js`, `theme.js`, `brand.css`, `logo.svg`, `index.js`).
+  - Added modern web guidance accessibility improvements:
+    - High contrast forced-colors support (`@media (forced-colors: active)`) across `brand.css` and `SlideCommit.css`.
+    - WCAG AA compliant text contrast pairs across light, dark, and card surfaces for both brands.
+    - Explicit `width` and `height` dimensions on `BrandLogo.jsx` to prevent layout shifts.
+    - System dark mode preference synchronization in `src/App.jsx` (`window.matchMedia('(prefers-color-scheme: dark)')`) with automatic updates when no explicit user choice is saved.
+  - Updated `README.md` with multi-brand architecture and switching instructions.
 
 - **Drag-and-Drop Task Reordering (`actfta`, `actfta-api`):**
   - **Frontend (`actfta`):**
@@ -24,7 +41,29 @@ All notable changes across `actfta-api` (backend) and `actfta` (frontend) are do
     - Added integration tests for `/tasks/mine` and `/tasks/mine/reorder` in `src/tests/test_tasks_router.py`.
     - Generated Alembic migration `1d51a49a561f` adding `position` and `updated_at` columns to `user_tasks`.
 
+- **Task Reorder via Explicit Position (`actfta-api`):**
+  - Added `position: int` (default `0`) and `updated_at: datetime` to `UserTask` (`src/domain/user_task.py`).
+  - New assignments are appended at the end of the user's list (`position = current row count`).
+  - `get_tasks_for_user` now orders by `position ASC`.
+  - Implemented `reorder_tasks(db, user_id, task_ids)` in `src/services/user_task_service.py`; unassigned task IDs are silently skipped.
+  - Added `get_assigned_tasks(user_id)` and `reorder_assigned_tasks(user_id, task_ids)` to `DBPort` (`src/ports/db_port.py`) and `MySQLAdapter` (`src/adapters/database/mysql.py`).
+  - Added `get_assigned_tasks` and `reorder_assigned_tasks` delegation to `TaskService` (`src/services/task_service.py`).
+  - Added `GET /tasks/mine` (assigned tasks sorted by position) and `PATCH /tasks/mine/reorder` (body: ordered `list[str]` of task IDs → positions 0, 1, 2 …) to `src/api/routers/tasks.py`.
+  - Generated Alembic migration `1d51a49a561f` adding `position` and `updated_at` columns to `user_tasks`.
+
 ## 2026-11-30
+
+- **Logo Asset Optimization (`actfta`):**
+  - Optimized `src/assets/logo.png` from 1.46 MB to 114 KB (92% size reduction) to improve initial bundle loading and web performance.
+- **Compact Branding Isolation (`actfta`):**
+  - Isolated all brand styling, copy, and statics into a dedicated, modular `src/brand/` architecture:
+    - `src/brand/brand.css`: Centralized CSS variables for theme palette (light & dark), authenticated navigation, public marketing pages, accents, and `@font-face` display typography.
+    - `src/brand/copy.js`: Centralized brand metadata, navigation labels, marketing/hero copy, impact stats, donation options, task dashboard slogans, and authentication text.
+    - `src/brand/assets.js`: Centralized brand assets (mascot/logo, sizing, positioning, background, banners, favicons).
+    - `src/brand/theme.js`: JavaScript tokens for interactive and canvas components (e.g. `SlideCommit`).
+    - `src/brand/index.js`: Unified barrel export (`brand`, `brandCopy`, `brandAssets`, `brandTheme`).
+  - Refactored `BrandLogo`, `PublicNav`, `Navbar`, `Home`, `Stats`, `Donate`, `Login`, `Register`, `TelegramLogin`, and `App` to consume the brand configuration.
+  - Dynamically synchronized `document.title` to `brand.meta.appName` on startup.
 
 ## 2026-11-29
 

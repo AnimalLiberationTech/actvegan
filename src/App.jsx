@@ -30,9 +30,12 @@ function App() {
     !!localStorage.getItem("token")
   );
 
-  const [darkMode, setDarkMode] = useState(
-    localStorage.getItem("theme") === "dark"
-  );
+  const [darkMode, setDarkMode] = useState(() => {
+    const savedTheme = localStorage.getItem("theme");
+    return savedTheme
+      ? savedTheme === "dark"
+      : (window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false);
+  });
 
   useEffect(() => {
     document.title = brandCopy.meta.appName;
@@ -72,14 +75,27 @@ function App() {
 
  
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    }
+    document.documentElement.classList.toggle("dark", darkMode);
   }, [darkMode]);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia?.("(prefers-color-scheme: dark)");
+    if (!mediaQuery) return undefined;
+
+    const syncSystemTheme = (event) => {
+      if (localStorage.getItem("theme") === null) {
+        setDarkMode(event.matches);
+      }
+    };
+
+    mediaQuery.addEventListener("change", syncSystemTheme);
+    return () => mediaQuery.removeEventListener("change", syncSystemTheme);
+  }, []);
+
+  const updateDarkMode = useCallback((nextDarkMode) => {
+    localStorage.setItem("theme", nextDarkMode ? "dark" : "light");
+    setDarkMode(nextDarkMode);
+  }, []);
 
  
   const fetchUser = useCallback(async () => {
@@ -345,7 +361,7 @@ function App() {
         onLogout={handleLogout}
         username={username}
         darkMode={darkMode}
-        setDarkMode={setDarkMode}
+        setDarkMode={updateDarkMode}
         isAdmin={userIsAdmin}
       />
       <div className="min-h-[calc(100vh-65px)] px-2.5 py-5 sm:px-4 sm:py-12">

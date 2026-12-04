@@ -1,0 +1,198 @@
+/**
+ * Brand Stylesheet: GTD
+ *
+ * A polished, business-focused visual system with a calm navy and blue palette.
+ */
+
+:root {
+  --brand-font-heading: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --brand-font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --brand-primary: #3158b8;
+  --brand-primary-hover: #25489f;
+  --brand-primary-contrast: #ffffff;
+  --brand-danger: #c83e4d;
+  --brand-danger-contrast: #ffffff;
+
+  --brand-page-bg: #f5f7fb;
+  --brand-surface: #ffffff;
+  --brand-surface-subtle: #edf1f8;
+  --brand-text: #14233b;
+  --brand-muted: #596981;
+  --brand-border: #dce3ee;
+  --brand-shadow: 0 16px 40px rgba(20, 35, 59, 0.08);
+  --brand-radius: 12px;
+
+  --brand-nav-bg: #14233b;
+  --brand-nav-user: #c3cee0;
+  --brand-nav-text: #dfe7f3;
+  --brand-nav-btn: #263b5d;
+  --brand-nav-logout: #9f3544;
+
+  --brand-public-bg: #f5f7fb;
+  --brand-public-glow: rgba(72, 111, 201, 0.12);
+  --brand-public-text: #14233b;
+  --brand-public-muted: #596981;
+  --brand-public-subtle: #53627a;
+  --brand-public-light-muted: #a5b0c1;
+  --brand-public-art-muted: #53627a;
+  --brand-public-note: #53627a;
+  --brand-public-footer: #596981;
+  --brand-public-border: rgba(20, 35, 59, 0.12);
+
+  --brand-accent-text: #3158b8;
+  --brand-accent-lime: #176b55;
+  --brand-accent-lime-text: #176b55;
+  --brand-accent-sage: #dcefe9;
+  --brand-logo-bg: #eef2fa;
+
+  --brand-slide-track: #14233b;
+  --brand-slide-handle: #ffffff;
+  --brand-slide-success: #4ec7a5;
+  --brand-slide-danger: #d94f5c;
+}
+
+:root.dark {
+  --brand-primary: #8eafff;
+  --brand-primary-hover: #aac2ff;
+  --brand-primary-contrast: #101827;
+  --brand-danger: #ff8994;
+  --brand-danger-contrast: #101827;
+
+  --brand-page-bg: #101827;
+  --brand-surface: #19253a;
+  --brand-surface-subtle: #22314a;
+  --brand-text: #edf2fb;
+  --brand-muted: #a9b7cb;
+  --brand-border: #33425a;
+  --brand-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+
+  --brand-nav-bg: #0c1422;
+  --brand-nav-user: #c3cee0;
+  --brand-nav-text: #dfe7f3;
+  --brand-nav-btn: #263b5d;
+  --brand-nav-logout: #9f3544;
+
+  --brand-public-bg: #101827;
+  --brand-public-glow: rgba(142, 175, 255, 0.12);
+  --brand-public-text: #edf2fb;
+  --brand-public-muted: #b9c7d9;
+  --brand-public-subtle: #b9c7d9;
+  --brand-public-light-muted: #b9c7d9;
+  --brand-public-art-muted: #a5b0c1;
+  --brand-public-note: #b9c7d9;
+  --brand-public-footer: #b9c7d9;
+  --brand-public-border: rgba(237, 242, 251, 0.16);
+
+  --brand-accent-text: #8eafff;
+  --brand-accent-lime: #176b55;
+  --brand-accent-lime-text: #53bd99;
+  --brand-accent-sage: #294744;
+  --brand-logo-bg: #eef2fa;
+}
+
+.brand-public-page {
+  background-color: var(--brand-public-bg);
+  color: var(--brand-public-text);
+}
+
+.home-hero-copy > h1 {
+  font-family: var(--brand-font-heading);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+
+.brand-public-text { color: var(--brand-public-text); }
+.brand-public-muted { color: var(--brand-public-muted); }
+.brand-public-subtle { color: var(--brand-public-subtle); }
+.brand-public-light-muted { color: var(--brand-public-light-muted); }
+.brand-accent-text { color: var(--brand-accent-text); }
+.brand-accent-lime-text {
+  color: var(--brand-accent-lime-text, var(--brand-accent-lime));
+}
+.brand-accent-sage-bg { background-color: var(--brand-accent-sage); }
+
+.brand-public-dark-card {
+  background-color: var(--brand-public-text);
+  color: var(--brand-public-bg);
+}
+
+.brand-public-btn-primary {
+  background-color: var(--brand-public-text);
+  color: var(--brand-public-bg);
+}
+
+:root.dark .brand-public-dark-card {
+  background-color: var(--brand-surface);
+  color: var(--brand-text);
+}
+
+:root.dark .brand-public-page [class~="bg-white/60"],
+:root.dark .brand-public-page [class~="bg-white/70"] {
+  background-color: var(--brand-surface);
+}
+
+:root.dark .brand-public-page [class~="border-black/10"],
+:root.dark .brand-public-page [class~="border-black/15"],
+:root.dark .brand-public-page [class~="border-white/15"] {
+  border-color: var(--brand-public-border);
+}
+
+:root.dark .brand-public-page [class~="hover:bg-white/60"]:hover {
+  background-color: var(--brand-surface-subtle);
+}
+
+@media (forced-colors: active) {
+  :root,
+  :root.dark {
+    --brand-primary: ButtonFace;
+    --brand-primary-hover: ButtonFace;
+    --brand-primary-contrast: ButtonText;
+    --brand-danger: Mark;
+    --brand-danger-contrast: MarkText;
+    --brand-page-bg: Canvas;
+    --brand-surface: Canvas;
+    --brand-surface-subtle: Canvas;
+    --brand-text: CanvasText;
+    --brand-muted: CanvasText;
+    --brand-border: CanvasText;
+    --brand-shadow: none;
+    --brand-nav-bg: Canvas;
+    --brand-nav-user: CanvasText;
+    --brand-nav-text: CanvasText;
+    --brand-nav-btn: ButtonFace;
+    --brand-nav-logout: ButtonFace;
+    --brand-public-bg: Canvas;
+    --brand-public-glow: transparent;
+    --brand-public-text: CanvasText;
+    --brand-public-muted: CanvasText;
+    --brand-public-subtle: CanvasText;
+    --brand-public-light-muted: CanvasText;
+    --brand-public-art-muted: CanvasText;
+    --brand-public-on-accent: HighlightText;
+    --brand-public-note: CanvasText;
+    --brand-public-footer: CanvasText;
+    --brand-public-border: CanvasText;
+    --brand-accent-text: LinkText;
+    --brand-accent-lime: Highlight;
+    --brand-accent-lime-text: Highlight;
+    --brand-accent-sage: Canvas;
+    --brand-logo-bg: Canvas;
+    --brand-slide-track: ButtonText;
+    --brand-slide-handle: ButtonFace;
+    --brand-slide-success: Highlight;
+    --brand-slide-danger: Mark;
+  }
+
+  .home-page {
+    background: Canvas;
+  }
+
+  .home-art-card {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+}

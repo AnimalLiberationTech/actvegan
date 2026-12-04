@@ -65,7 +65,7 @@ Then update models in `src/models/` and services in `src/services/` to match.
 ```text
 actfta/
 ├── src/
-│   ├── brand/                 # Isolated branding system (brand.css, copy.js, statics.js, theme.js, index.js)
+│   ├── brand/                 # Brand configurations (actvegan/, gtd/, index.js)
 │   ├── models/                # Domain normalizers & payload builders (Task.js, User.js)
 │   ├── services/              # Axios transport (api.js) + taskService.js & userService.js
 │   ├── hooks/                 # React state & optimistic operations (useTasks.js)
@@ -82,6 +82,10 @@ actfta/
 ├── eslint.config.js           # ESLint 9 configuration
 └── vite.config.js             # Vite configuration + loginApiLogger plugin
 ```
+
+### Brand configurations
+
+`src/brand/actvegan/` and `src/brand/gtd/` each contain a complete set of brand copy, assets, JavaScript theme tokens, and CSS variables. ActVegan is active by default through `src/brand/index.js` and the stylesheet import in `src/index.css`; to preview GTD, point those two entrypoints at `gtd/index.js` and `gtd/brand.css`. Both palettes support light/dark and forced-colors modes. The app follows the system light/dark preference until a user saves a theme choice.
 
 ---
 
